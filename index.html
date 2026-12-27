@@ -1,0 +1,497 @@
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YAZILIM STÜDYO | Teknoloji ve Güvenlik</title>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23080b14'/%3E%3Crect x='12' y='30' width='60' height='42' rx='8' fill='%238b5cf6'/%3E%3Cpath d='M72 40 L94 27 V75 L72 62Z' fill='%23c4b5fd'/%3E%3Ccircle cx='42' cy='51' r='13' fill='%23080b14'/%3E%3Ccircle cx='42' cy='51' r='6' fill='%23c4b5fd'/%3E%3C/svg%3E">
+
+<meta name="description" content="Yazılım, bilgisayar teknik servis ve güvenlik kamera sistemleri.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080b14;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #090d18;
+    border-bottom: 1px solid #202b43;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #8b5cf6;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 80px 9%;
+    background:
+    linear-gradient(90deg, rgba(5,8,17,.94), rgba(5,8,17,.65)),
+    url("https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=2000&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.tag {
+    color: #a78bfa;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 75px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #9b7aff;
+}
+
+.hero p {
+    color: #c1c7d4;
+    line-height: 1.8;
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 28px;
+    border-radius: 7px;
+    background: #7951db;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+    border: none;
+}
+
+.btn:hover {
+    background: #956fff;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 90px 9%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title small {
+    color: #a78bfa;
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    margin-top: 12px;
+}
+
+.section-title p {
+    color: #aab2c3;
+    margin-top: 15px;
+}
+
+.about {
+    background: #0d1220;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about h2 {
+    font-size: 37px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #b9c1d0;
+    line-height: 1.9;
+}
+
+.about-image {
+    min-height: 350px;
+    border-radius: 15px;
+    background:
+    linear-gradient(rgba(5,8,17,.25), rgba(5,8,17,.25)),
+    url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85");
+    background-size: cover;
+    background-position: center;
+    border: 1px solid #303a55;
+}
+
+.services {
+    background: #080b14;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #111827;
+    border: 1px solid #28334b;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #8b5cf6;
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card h3 {
+    color: #b49aff;
+    margin-bottom: 13px;
+    font-size: 21px;
+}
+
+.card p {
+    color: #b8c1d0;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.code-section {
+    background:
+    linear-gradient(rgba(4,7,15,.92), rgba(4,7,15,.95)),
+    url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.code-box {
+    max-width: 850px;
+    margin: auto;
+    padding: 30px;
+    background: rgba(7,12,23,.94);
+    border: 1px solid #58418f;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(117,75,220,.15);
+}
+
+.code-top {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #8b5cf6;
+}
+
+.code-box pre {
+    white-space: pre-wrap;
+    color: #a5f3c5;
+    line-height: 1.9;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.camera-section {
+    background: #0d1220;
+}
+
+.camera-section .card img {
+    height: 240px;
+}
+
+.contact {
+    text-align: center;
+    background: linear-gradient(135deg, #11152a, #17102a);
+}
+
+.contact p {
+    color: #bdc4d2;
+    margin: 20px auto 30px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+footer {
+    text-align: center;
+    padding: 28px;
+    background: #070a12;
+    color: #8992a5;
+    border-top: 1px solid #202b43;
+    font-size: 13px;
+}
+
+@media(max-width: 850px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">YAZILIM <span>STÜDYO</span></div>
+
+    <nav>
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#kameralar">Güvenlik Sistemleri</a>
+        <a href="#iletisim">İletişim</a>
+    </nav>
+</header>
+
+<section class="hero" id="anasayfa">
+    <div class="hero-content">
+        <div class="tag">TEKNOLOJİ • YAZILIM • GÜVENLİK</div>
+
+        <h1>Geleceği<br><span>Teknolojiyle</span><br>Şekillendiriyoruz.</h1>
+
+        <p>
+            Yazılım çözümleri, bilgisayar teknik servis ve
+            profesyonel güvenlik kamera sistemleriyle
+            teknolojiyi hayatınıza taşıyoruz.
+        </p>
+
+        <a href="#hizmetler" class="btn">Hizmetlerimizi Keşfet</a>
+    </div>
+</section>
+
+<section class="about" id="hakkimizda">
+    <div>
+        <h2>Teknolojinin Yeni Adresi</h2>
+        <p>
+            YAZILIM STÜDYO olarak dijital dünyada modern,
+            güvenilir ve yenilikçi çözümler sunmayı hedefliyoruz.
+            Yazılım geliştirmeden bilgisayar desteğine,
+            güvenlik sistemlerinden teknoloji çözümlerine kadar
+            ihtiyaçlarınıza uygun hizmetler sunuyoruz.
+        </p>
+    </div>
+
+    <div class="about-image"></div>
+</section>
+
+<section class="services" id="hizmetler">
+    <div class="section-title">
+        <small>HİZMETLERİMİZ</small>
+        <h2>Size Neler Sunuyoruz?</h2>
+        <p>Teknoloji ihtiyaçlarınız için profesyonel çözümler.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="Bilgisayar ve yazılım">
+            <div class="card-content">
+                <h3>Web Tasarım ve Yazılım</h3>
+                <p>Modern, şık ve mobil uyumlu web sitesi tasarımları.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=85" alt="Bilgisayar donanımı">
+            <div class="card-content">
+                <h3>Bilgisayar Teknik Servis</h3>
+                <p>Bilgisayar bakım, onarım ve donanım destek çözümleri.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=900&q=85" alt="Güvenlik kamerası">
+            <div class="card-content">
+                <h3>Güvenlik Kamera Sistemleri</h3>
+                <p>İç ve dış mekânlar için kamera ve güvenlik çözümleri.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="code-section">
+    <div class="section-title">
+        <small>DİJİTAL DÜNYA</small>
+        <h2>Kodlarla Geleceği Tasarlıyoruz</h2>
+        <p>Yaratıcılık, teknoloji ve yazılım bir arada.</p>
+    </div>
+
+    <div class="code-box">
+        <div class="code-top">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="tr"&gt;
+
+&lt;head&gt;
+    &lt;title&gt;YAZILIM STÜDYO&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h1&gt;Gelecek Burada Başlıyor&lt;/h1&gt;
+
+    &lt;p&gt;Teknolojiyle sınırları aş.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+    </div>
+</section>
+
+<section class="camera-section" id="kameralar">
+    <div class="section-title">
+        <small>GÜVENLİK TEKNOLOJİLERİ</small>
+        <h2>Güvenliğiniz Önceliğimiz</h2>
+        <p>Dış mekân güvenlik çözümleriyle yaşam alanlarınızı koruyun.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=900&q=85" alt="Dış mekân güvenlik kamerası">
+            <div class="card-content">
+                <h3>Dış Mekân Kameraları</h3>
+                <p>Bina çevresi, bahçe ve açık alanlar için güvenlik çözümleri.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=900&q=85" alt="Bina güvenlik sistemi">
+            <div class="card-content">
+                <h3>Bina Güvenliği</h3>
+                <p>İş yerleri ve yaşam alanları için kamera sistemleri.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=85" alt="Teknoloji güvenlik sistemi">
+            <div class="card-content">
+                <h3>Güvenlik Teknolojileri</h3>
+                <p>İhtiyacınıza uygun modern güvenlik çözümleri.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="contact" id="iletisim">
+    <div class="section-title">
+        <small>BİZE ULAŞIN</small>
+        <h2>Projenizi Birlikte Başlatalım</h2>
+    </div>
+
+    <p>
+        Yazılım, bilgisayar teknik servis veya güvenlik kamera
+        sistemleri hakkında bilgi almak için bizimle iletişime geçin.
+    </p>
+
+    <!-- Buradaki numarayı kendi numaranla değiştir -->
+    <a href="tel:+905365192948" class="btn">
+        ☎ Telefonla Ara
+    </a>
+</section>
+
+<footer>
+    © 2026 YAZILIM STÜDYO | Tüm Hakları Saklıdır.
+</footer>
+
+</body>
+</html>
